@@ -31,6 +31,9 @@ after configuration changes or a failed load. Each panel loads `./mount` through
 the enhanced runtime, displays loading/errors independently, and disposes its
 application when navigating away. Cancelled/late mounts and StrictMode effect
 replay own separate targets and cannot clear a newer activation.
+The host passes a page-local event bus to the remote mounts. The to-do remote
+publishes `goals:changed` after saving a goal, and the mounted goals remote
+subscribes and refreshes. The book remote's existing browser event remains separate.
 
 This host uses React 18.3.1; to-do retains its own React 19 runtime. Angular and
 Svelte remotes also own their runtimes and Shadow DOM styles. The React Compiler

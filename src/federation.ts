@@ -1,4 +1,5 @@
 import { createInstance } from '@module-federation/enhanced/runtime'
+import { eventBus, type EventBus } from './event-bus'
 
 export const remoteApps = [
   { id: 'book_library', title: 'Book Library', path: '/books' },
@@ -7,7 +8,7 @@ export const remoteApps = [
 ] as const
 export type RemoteId = typeof remoteApps[number]['id']
 type Dispose = () => void | Promise<void>
-interface RemoteApp { mount(container: HTMLElement): Promise<Dispose> }
+interface RemoteApp { mount(container: HTMLElement, options: { eventBus: EventBus }): Promise<Dispose> }
 
 const runtime = createInstance({ name: 'react_host_v18', remotes: [] })
 let configuration: Promise<Record<string, unknown>> | undefined
@@ -58,7 +59,7 @@ export function activateRemote(
     try {
       const remote = await load(id)
       if (cancelled) return
-      const cleanup = await remote.mount(target)
+      const cleanup = await remote.mount(target, { eventBus })
       if (typeof cleanup !== 'function') throw new Error(`${id} did not return a disposer.`)
       if (cancelled) await cleanup()
       else { dispose = cleanup; ready() }
