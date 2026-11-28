@@ -6,7 +6,7 @@
   "scripts": {
     "sync:web-components": "node sync-web-components.mjs",
     "prestart-react-v18-host": "npm run sync:web-components",
-    "start-react-v18-host": "vite",
+    "start-react-host": "vite",
     "prebuild": "npm run sync:web-components",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
