@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "start": "vite --port 3001 --strictPort",
+    "start-react-host": "vite --port 3001 --strictPort",
     "start-react-v18-host": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
